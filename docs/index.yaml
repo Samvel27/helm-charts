@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  app:
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-11-27T00:43:10.40029409+04:00"
+    description: Helm chart for full-stack application
+    digest: 9cdfb58d001a831d39f7eaa6376a2700f825171f30570a5b73d29e327a78794e
+    name: app
+    type: application
+    urls:
+    - https://samvel27.github.io/helm-charts/app-0.1.1.tgz
+    version: 0.1.1
+generated: "2026-11-27T00:43:10.399187985+04:00"

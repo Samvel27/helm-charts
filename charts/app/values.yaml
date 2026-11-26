@@ -1,0 +1,46 @@
+
+frontend:
+  # -- Frontend container image
+  image: docker.io/samvel27/peoplehub-frontend:v2
+  # -- Number of frontend replicas
+  replicas: 2
+
+backend:
+  # -- Backend container image
+  image: docker.io/samvel27/peoplehub-backend:v1
+  # -- Number of backend replicas
+  replicas: 2
+
+mysql:
+  # -- MySQL container image
+  image: mysql:8.4
+  # -- Kubernetes node hostname where MySQL data is stored
+  workerHost: ip-172-31-33-85
+  # -- Local directory for persistent MySQL storage
+  path: /var/lib/app-helm/mysql
+
+  auth:
+    # -- Name of the MySQL database
+    database: app
+    # -- MySQL application username
+    username: app
+    # -- MySQL root password (set during installation)
+    rootPassword: ""
+    # -- MySQL application password (set during installation)
+    password: ""
+
+routing:
+  # -- Routing method: gateway or ingress
+  type: gateway
+  # -- Hostname used to access the application
+  host: app.54.93.207.243.sslip.io
+  # -- GatewayClass used for Gateway API routing
+  gatewayClass: nginx
+  # -- IngressClass used for Ingress routing
+  ingressClass: nginx
+
+  tls:
+    # -- Enable HTTPS/TLS
+    enabled: false
+    # -- Name of the Kubernetes Secret containing the TLS certificate
+    secretName: app-tls
